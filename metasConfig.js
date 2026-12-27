@@ -49,13 +49,14 @@ export const cores = {
 export const medidas = {
   marcaPx:['Tamanho da marca',34,16,64], avisoPx:['Largura do aviso',600,240,1280],
   tamanho:['Texto',16,14,24], chamadaPx:['Título',48,24,72], seriePx:['Série',24,16,42],
-  raio:['Cantos',20,0,48], largura:['Largura do conteúdo',960,580,1280],
+  raio:['Cantos',20,0,48], largura:['Largura do conteúdo',400,320,1280],
   espaco:['Espaçamento',20,8,36], altura:['Altura da barra',16,6,36]
 };
 export const fontes=['Segoe UI','Arial','Georgia','Verdana','Trebuchet MS','Tahoma'];
 export function opcoes(raw={},mobile=false){
   const c={enabled:raw.enabled===true, inicial:raw.inicial===true, api:'', banner:'', fonte:fontes.includes(raw.fonte)?raw.fonte:fontes[0]};
   if(typeof raw.api==='string' && /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(?:\/[a-z0-9_-]+)*\/?$/i.test(raw.api))c.api=raw.api.replace(/\/$/,'');
+  for(const key of ['papel','perfil'])c[key]=typeof raw[key]==='string'&&/^assets\/uploads\/[\w-]+\.(png|jpg|jpeg|webp)$/i.test(raw[key])?raw[key]:'';
   if(typeof raw.banner==='string' && /^assets\/(?:[\w-]+\/)*[\w-]+\.(png|webp|jpg|jpeg)$/i.test(raw.banner))c.banner=raw.banner;
   for(const [k,[,def]] of Object.entries(textos))c[k]=typeof raw[k]==='string'?raw[k].slice(0,600):def;
   for(const [k,[,def]] of Object.entries(cores))c[k]=/^#[a-f0-9]{6}$/i.test(raw[k])?raw[k]:def;

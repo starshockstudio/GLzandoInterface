@@ -20,6 +20,9 @@ function paint(){
   css.setProperty('--fonte',style.fonte);
   document.title=style.aba+' · '+style.marca;
   document.querySelectorAll('[data-t]').forEach(el=>el.textContent=style[el.dataset.t]);
+  css.backgroundImage=style.papel?'url("'+style.papel+'")':'';
+  $('perfil').hidden=!style.perfil;
+  if(style.perfil)$('perfil').src=style.perfil;
   $('banner').hidden=!style.banner;
   if(style.banner)$('banner').src=style.banner;
   $('demo').hidden=!editor;
@@ -46,32 +49,39 @@ function render(){
   $('intro').hidden=!online;
   for(const d of week){
     const b=node('button',dias[d.day]);
-    b.append(node('small',(d.items.length===1?style.diaUnico:style.diaPlural).replaceAll('{quantidade}',String(d.items.length))));
+    b.title=(d.items.length===1?style.diaUnico:style.diaPlural).replaceAll('{quantidade}',String(d.items.length));
     b.setAttribute('aria-pressed',String(d.day===day));b.disabled=!!pending||busy;
     b.onclick=()=>{day=d.day;selected=null;render()};
     $('dias').append(b);
   }
+  $('series').replaceChildren();
+  $('series').hidden=items.length<2;
+  document.querySelector('h1').hidden=!items.length||!!pending;
   for(const item of items){
     const active=item.id===selected,done=item.balance>=item.target;
     const pct=Math.min(100,Math.floor(item.balance*100/item.target));
     const card=node('article',null,active?'active':''),row=node('div',null,'linha');
+    if(items.length>1){
+      const choice=node('button',item.name);
+      choice.type='button';choice.disabled=busy||!!pending;
+      choice.setAttribute('aria-pressed',String(active));
+      choice.onclick=()=>{selected=item.id;render()};
+      $('series').append(choice);
+    }
+    if(!active||pending)continue;
+    if(item.cover?.startsWith('data:image/webp;base64,'))card.style.setProperty('--capa','url("'+item.cover+'")');
     row.append(node('h2',format('meta',item)),node('b',pct+'%'));
     const track=node('div',null,'track'),bar=node('div');
     track.setAttribute('role','progressbar');track.setAttribute('aria-label',item.name);
     track.setAttribute('aria-valuenow',String(pct));bar.style.width=pct+'%';track.append(bar);
     const sum=node('div',null,'linha');
-    sum.append(node('strong',style.saldo.replaceAll('{saldo}',reais(item.balance)).replaceAll('{total}',reais(item.target))),node('small',done?style.completa:format('faltam',item,item.target-item.balance)));
-    card.append(row,track,sum);
-    if(items.length>1&&!done){
-      const b=node('button',format(active?'selecionada':'escolher',item));
-      b.setAttribute('aria-pressed',String(active));b.disabled=!!pending||busy;
-      b.onclick=()=>{selected=item.id;render();$('valor').focus()};
-      card.append(b);
-    }
+    sum.append(node('strong',style.saldo.replaceAll('{saldo}',reais(item.balance)).replaceAll('{total}',reais(item.target))));
+    card.append(row,sum,track,node('small',done?'✓ '+style.completa:format('faltam',item,item.target-item.balance)));
     $('cards').append(card);
   }
   $('destino').textContent=g?format('apoiar',g):'';
   $('apoio').hidden=!online||!g||g.balance>=g.target||!!pending;
+  $('gerar').hidden=$('destino').hidden=$('apoio').hidden;
   for(const id of ['nome','mensagem','email','valor'])$(id).readOnly=busy||editor;
   $('gerar').disabled=busy||editor||!online||!!pending;
   $('anonimo').disabled=$('mensagem').disabled=!voice;
@@ -80,6 +90,7 @@ function render(){
   if(!voice)$('privacidade').textContent=style.semVoz;
   else $('privacidade').textContent=style.privacidade;
 }
+$('mensagem').oninput=()=>$('contador').textContent=$('mensagem').value.length+'/200';
 $('anonimo').onchange=()=>{if($('anonimo').checked)$('nome').value='';render()};
 const storage='glzando.metas.pendente';
 function remember(ref){
@@ -141,7 +152,7 @@ $('apoio').onsubmit=async e=>{
     const anonymous=$('anonimo').checked||!voice;
     const p=await api('pix',{id:selected,cents,email:$('email').value.trim(),anonymous,nickname:anonymous?'':$('nome').value.trim(),message:voice?$('mensagem').value.trim():''});
     if(!/^[a-f0-9]{32}$/.test(p.ref))throw Error();
-    remember(p.ref);$('apoio').reset();await checkPayment();
+    remember(p.ref);$('apoio').reset();$('mensagem').oninput();await checkPayment();
   }catch{$('aviso').textContent=pending?style.reconectar:style.erroPix}
   finally{busy=false;render();agendar(pending?5000:1000)}
 };
