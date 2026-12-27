@@ -256,7 +256,7 @@
   "metas": {
     "enabled": true,
     "inicial": true,
-    "api": "https://jiffy-budding-switch.ngrok-free.dev",
+    "api": "https://glzando.glzando-live-premiada.workers.dev",
     "banner": "",
     "fonte": "Segoe UI",
     "aba": "Metas Episódios",
@@ -282,7 +282,7 @@
     "mensagem": "Mensagem (opcional)",
     "privacidade": "O nome, o valor, a série e a mensagem podem aparecer e ser lidos na live.",
     "email": "E-mail de quem paga",
-    "dicaEmail": "O e-mail é enviado ao Mercado Pago para gerar o Pix e não aparece na live. Os dados do formulário passam pelo ngrok, que conecta o site ao GLzando.",
+    "dicaEmail": "A Cloudflare processa o formulário do GLzando. O e-mail é usado para gerar o Pix no Mercado Pago e não aparece na live.",
     "gerar": "Gerar Pix",
     "copiar": "Copiar código Pix",
     "aguarde": "Aguardando confirmação do pagamento.",

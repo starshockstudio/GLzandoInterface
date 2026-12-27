@@ -88,7 +88,7 @@ function remember(ref){
 }
 async function api(route,body){
   const response=await fetch(style.api+'/'+route,{method:body?'POST':'GET',credentials:'omit',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(20000),
-    headers:{...(body?{'Content-Type':'application/json'}:{}),...(/\.ngrok-free\.(app|dev)$/.test(new URL(style.api).hostname)?{'ngrok-skip-browser-warning':'1'}:{})},body:body?JSON.stringify(body):undefined});
+    headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined});
   if(!response.ok)throw Error();
   return response.json();
 }
