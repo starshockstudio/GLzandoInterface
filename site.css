@@ -78,3 +78,5 @@ html.photo-open{overflow:hidden}
 #glz-ref.mobile-prizes .prizes{--prize-card-fraction:.5}
 #glz-ref.mobile-prizes .prizes>.prize{flex-basis:calc((100% - 11px)/2)}
 #glz-ref.mobile-prizes .coming-prize>.pic{font-size:clamp(32px,8vw,48px)}
+#glz-ref .inactive a[href="metas.html"]{display:inline-block;margin-top:18px;padding:13px 24px;background:#642177;color:white;border-radius:14px;font-weight:700;text-decoration:none}
+#glz-ref .inactive a[href="metas.html"]:is(:hover,:focus-visible){background:#8a1575;text-decoration:underline}

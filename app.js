@@ -219,7 +219,15 @@ function render(next){imageObservers.forEach(o=>o.disconnect());imageObservers=[
   root.style.fontFamily=edition.theme.fontFamily||'';
   document.querySelector('#custom-fonts')?.remove();const fontStyle=document.createElement('style');fontStyle.id='custom-fonts';for(const f of edition.fonts){const src=safeUrl(f.src,true);if(src&&/^[\w -]{1,60}$/.test(f.name))fontStyle.textContent+=`@font-face{font-family:"${f.name}";src:url("${src}") format("woff2");font-display:swap}`};document.head.append(fontStyle);
   document.querySelector('#web-fonts')?.remove();if(edition.theme.webFont&&/^[\w -]{1,60}$/.test(edition.theme.webFont)){const link=document.createElement('link');link.id='web-fonts';link.rel='stylesheet';link.href='https://fonts.googleapis.com/css2?family='+encodeURIComponent(edition.theme.webFont)+':wght@400;700&display=swap';document.head.append(link)}
-  responsiveNavigation();setupNav();updateTimer();timer=setInterval(updateTimer,1000);refreshRanking();rankingInterval=setInterval(refreshRanking,Math.max(10,edition.ranking.refreshMinutes)*60000);
+  // Inserir depois da numeração e dos eventos para preservar as referências do editor.
+  setupNav();
+  if(config.metas?.enabled===true){
+    const link=document.createElement('a');
+    link.href='metas.html';link.textContent=config.metas.aba||'Metas Episódios';
+    if(edition.active)root.querySelector('nav a')?.after(link);
+    else root.querySelector('.inactive')?.append(link);
+  }
+  responsiveNavigation();updateTimer();timer=setInterval(updateTimer,1000);refreshRanking();rankingInterval=setInterval(refreshRanking,Math.max(10,edition.ranking.refreshMinutes)*60000);
   if(editing){root.addEventListener('click',selectClick,{capture:true});sendCatalog();if(selected)E(selected)?.classList.add('selected')}
   window.GLzando={config:()=>structuredClone(config),appearance:()=>structuredClone(edition),device:()=>mobileHeaderActive()?'mobile':'desktop',refreshRanking:()=>refreshRanking(true),render};
 }

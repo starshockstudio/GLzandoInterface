@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Metas Episódios · GLzando</title>
+<link rel="stylesheet" href="metas.css">
+<script type="module" src="metas.js"></script>
+</head>
+<body>
+<main>
+<header><strong data-t="marca">GLzando</strong><a href="index.html" data-t="voltar">Live Premiada</a></header>
+<img id="banner" hidden alt="">
+<h1 data-t="titulo">Metas Episódios</h1>
+<p id="intro" data-t="chamada"></p>
+<p id="demo" hidden>Prévia do editor · Valores de exemplo, sem cobrança</p>
+<nav id="dias" aria-label="Dias da live"></nav>
+<section id="cards" aria-label="Metas de episódios"></section>
+<p id="status" role="status">Carregando metas…</p>
+<form id="apoio" hidden>
+<h2 id="destino"></h2>
+<label for="valor" data-t="valor"></label>
+<div class="linha" id="atalhos"><input id="valor" aria-label="Valor em reais" inputmode="decimal" required maxlength="8" placeholder="R$ 0,00"></div>
+<label for="nome" data-t="nome"></label><input id="nome" required maxlength="30" autocomplete="nickname">
+<label class="check"><input type="checkbox" id="anonimo"><span data-t="anonimo"></span></label>
+<label for="mensagem" data-t="mensagem"></label><textarea id="mensagem" rows="3" maxlength="200"></textarea>
+<small id="privacidade" data-t="privacidade"></small>
+<label for="email" data-t="email"></label><input type="email" maxlength="240" id="email" autocomplete="email" required>
+<small data-t="dicaEmail"></small>
+<button id="gerar" data-t="gerar" type="submit" disabled></button>
+</form>
+<article id="pix" hidden>
+<h2 id="resumo"></h2><img id="qr" width="260" alt="QR Code Pix" hidden>
+<label for="codigo" data-t="codigo"></label><input id="codigo" readonly>
+<button id="copiar" data-t="copiar"></button>
+<p data-t="conferir"></p>
+</article>
+<output id="aviso" role="status"></output>
+<footer data-t="rodape"></footer>
+</main></body></html>
