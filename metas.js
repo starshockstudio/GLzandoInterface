@@ -163,8 +163,9 @@ if(editor){
     const r=await fetch('config.json',{cache:'no-store'});
     if(!r.ok)throw Error();
     config=(await r.json()).metas||{};
+    if(location.hostname.endsWith('.workers.dev')){document.querySelector('[data-t=aba]').href='episodio-extra';document.querySelector('[data-t=voltar]').href='live-premiada'}
     if(!config.enabled||(/^#g-/.test(location.hash)&&!location.pathname.endsWith('/metas.html'))){
-      location.replace('sorteio.html'+location.hash);
+      location.replace((location.hostname.endsWith('.workers.dev')?'live-premiada':'sorteio.html')+location.hash);
     }else paint();
     if(style.enabled&&style.api){
       try{const ref=sessionStorage.getItem(storage);if(/^[a-f0-9]{32}$/.test(ref))remember(ref)}catch{}

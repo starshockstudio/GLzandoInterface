@@ -224,7 +224,7 @@ function render(next){imageObservers.forEach(o=>o.disconnect());imageObservers=[
   setupNav();
   if(config.metas?.enabled===true){
     const link=document.createElement('a');
-    link.href='metas.html';link.textContent=config.metas.aba||'Metas Episódios';
+    link.href=location.hostname.endsWith('.workers.dev')?'episodio-extra':'metas.html';link.textContent=config.metas.aba||'Metas Episódios';
     if(edition.active)root.querySelector('nav a')?.after(link);
     else {
       const m=opcoesMetas(config.metas,mobileHeaderActive());

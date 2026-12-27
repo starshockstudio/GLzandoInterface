@@ -256,7 +256,7 @@
   "metas": {
     "enabled": true,
     "inicial": true,
-    "api": "https://glzando.glzando-live-premiada.workers.dev",
+    "api": "https://glzando.glzando.workers.dev",
     "banner": "",
     "fonte": "Segoe UI",
     "aba": "Metas Episódios",
