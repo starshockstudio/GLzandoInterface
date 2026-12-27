@@ -46,7 +46,7 @@ function render(){
   $('intro').hidden=!online;
   for(const d of week){
     const b=node('button',dias[d.day]);
-    b.append(node('small',d.items.length+(d.items.length===1?' meta':' metas')));
+    b.append(node('small',(d.items.length===1?style.diaUnico:style.diaPlural).replaceAll('{quantidade}',String(d.items.length))));
     b.setAttribute('aria-pressed',String(d.day===day));b.disabled=!!pending||busy;
     b.onclick=()=>{day=d.day;selected=null;render()};
     $('dias').append(b);
@@ -60,7 +60,7 @@ function render(){
     track.setAttribute('role','progressbar');track.setAttribute('aria-label',item.name);
     track.setAttribute('aria-valuenow',String(pct));bar.style.width=pct+'%';track.append(bar);
     const sum=node('div',null,'linha');
-    sum.append(node('strong',reais(item.balance)+' de '+reais(item.target)),node('small',done?style.completa:format('faltam',item,item.target-item.balance)));
+    sum.append(node('strong',style.saldo.replaceAll('{saldo}',reais(item.balance)).replaceAll('{total}',reais(item.target))),node('small',done?style.completa:format('faltam',item,item.target-item.balance)));
     card.append(row,track,sum);
     if(items.length>1&&!done){
       const b=node('button',format(active?'selecionada':'escolher',item));
@@ -149,17 +149,23 @@ $('copiar').onclick=async()=>{try{await navigator.clipboard.writeText($('codigo'
 mobile.onchange=()=>{if(config)paint()};
 if(editor){
   document.querySelector('header a').onclick=e=>e.preventDefault();
-  goals=[{id:'a',name:'ClaireBell',day:1,target:5000,balance:1250},{id:'b',name:'GAP',day:1,target:5000,balance:3500},{id:'c',name:'TLP',day:5,target:5000,balance:900}];
-  online=voice=true;day=1;
+  const exemplos=[{id:'a',name:'ClaireBell',day:1,target:5000,balance:1250},{id:'b',name:'GAP',day:1,target:5000,balance:3500},{id:'c',name:'TLP',day:5,target:5000,balance:900}];
+  goals=exemplos;online=voice=true;day=1;
   window.addEventListener('message',e=>{
     if(e.source!==parent||e.origin!==location.origin||e.data?.type!=='glz-config')return;
+    online=e.data.metasPreview!=='fechadas';
+    goals=online&&e.data.metasPreview!=='vazias'?exemplos:[];
     config=e.data.config.metas||{};device=e.data.device;paint();
   });
   config={};paint();
 }else{
   try{
     const r=await fetch('config.json',{cache:'no-store'});
-    config=(await r.json()).metas||{};paint();
+    if(!r.ok)throw Error();
+    config=(await r.json()).metas||{};
+    if(!config.enabled||(/^#g-/.test(location.hash)&&!location.pathname.endsWith('/metas.html'))){
+      location.replace('sorteio.html'+location.hash);
+    }else paint();
     if(style.enabled&&style.api){
       try{const ref=sessionStorage.getItem(storage);if(/^[a-f0-9]{32}$/.test(ref))remember(ref)}catch{}
       document.addEventListener('visibilitychange',()=>{if(!document.hidden)agendar(300)});

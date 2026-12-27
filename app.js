@@ -1,3 +1,4 @@
+import {opcoes as opcoesMetas} from './metasConfig.js';
 import {safeUrl,safeStyles,sanitizeHtml,eventTimestamp,countdown,rankUsers,fetchAllPoints,resolveImageDimensions,normalizeImageDimension,STYLE_KEYS,headerEdition,MOBILE_HEADER_BREAKPOINT,prizeEdition,PRIZE_NOTE_NODE} from './core.js';
 const root=document.querySelector('#glz-ref');
 const editing=location.search.includes('editor=1')&&window.parent!==window;
@@ -225,7 +226,11 @@ function render(next){imageObservers.forEach(o=>o.disconnect());imageObservers=[
     const link=document.createElement('a');
     link.href='metas.html';link.textContent=config.metas.aba||'Metas Episódios';
     if(edition.active)root.querySelector('nav a')?.after(link);
-    else root.querySelector('.inactive')?.append(link);
+    else {
+      const m=opcoesMetas(config.metas,mobileHeaderActive());
+      Object.assign(link.style,{backgroundColor:m.botao,color:m.contraste,fontFamily:m.fonte,fontSize:m.tamanho+'px',borderRadius:m.raio+'px'});
+      root.querySelector('.inactive')?.append(link);
+    }
   }
   responsiveNavigation();updateTimer();timer=setInterval(updateTimer,1000);refreshRanking();rankingInterval=setInterval(refreshRanking,Math.max(10,edition.ranking.refreshMinutes)*60000);
   if(editing){root.addEventListener('click',selectClick,{capture:true});sendCatalog();if(selected)E(selected)?.classList.add('selected')}
