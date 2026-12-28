@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <title>Apoie o GLzando</title>
+  <script src="apoio.js" defer></script>
+  <style>
+    :root{color-scheme:only light;font-family:var(--fonte,Segoe UI),Arial,sans-serif;color:var(--letra,#351443);background:var(--fundo,#ffe9ed)}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:linear-gradient(135deg,var(--fundo,#ffe9ed),var(--fim,#f6e7ff))}
+    header{border-top:6px solid transparent;border-image:linear-gradient(90deg,#ff707b 0 16%,#ffa94e 16% 32%,#ffe037 32% 48%,#39b87d 48% 64%,#4d76d9 64% 80%,#d477ee 80%) 1;background:var(--cabecalho,#fff0f5);padding:20px 24px;color:var(--destaque,#a6008c);font:italic 900 30px/1 Arial,sans-serif;letter-spacing:-1.5px;text-shadow:2px 3px 0 #f9b7e8}
+    main{max-width:var(--largura,560px);margin:var(--topo,80px) auto;padding:0 20px}
+    section{border:1px solid var(--borda,#edb9e9);border-radius:var(--raio,24px);background:var(--caixa,#fffafd);padding:var(--interno,40px);box-shadow:0 12px 32px #64217718;text-align:center}
+    h1{margin:0 0 12px;font-size:var(--tituloTamanho,36px);color:var(--destaque,#a6008c)}
+    p{margin:0 0 28px;line-height:1.5;font-size:var(--textoTamanho,16px)}
+    nav{display:grid;gap:var(--espaco,14px)}
+    a{display:block;border:2px solid var(--botaoBorda,#642177);border-radius:var(--botaoRaio,14px);background:var(--botao,#642177);padding:var(--botaoInterno,16px);color:var(--contraste,#fff);text-decoration:none;font-weight:var(--botaoPeso,800);font-size:var(--botaoTamanho,18px)}
+    a:last-child{background:var(--botaoMetasFundo,#fff);color:var(--textoMetas,#642177)}
+    a:hover,a:focus-visible{box-shadow:0 0 0 4px #d477ee88;outline:0}
+    footer{text-align:center;margin-top:24px;font-size:13px}
+  </style>
+</head>
+<body>
+  <header id="marca">GLzando</header>
+  <main>
+    <section>
+      <h1 id="titulo">Como você quer apoiar?</h1>
+      <p id="descricao">Escolha o destino do seu Pix.</p>
+      <nav aria-label="Escolha como apoiar">
+        <a id="doacoes" href="https://glzando.glzando.workers.dev/doacoes">Doações</a>
+        <a id="metas" href="https://glzando.glzando.workers.dev/episodio-extra">Metas Episódios</a>
+      </nav>
+    </section>
+    <footer id="rodape">GLzando ♥</footer>
+  </main>
+</body>
+</html>
